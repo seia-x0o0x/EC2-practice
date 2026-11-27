@@ -1,10 +1,19 @@
 services:
-  web:
-    build: ./php
+  frontend:
+    build: ./frontend
     ports:
-      - "80:80"
+      - "80:5173"
     volumes:
-      - ./src:/var/www/html
+      - ./frontend/src:/app/src
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./backend/src:/var/www/html
     depends_on:
       - db
 
@@ -15,8 +24,6 @@ services:
       MARIADB_DATABASE: testdb
       MARIADB_USER: appuser
       MARIADB_PASSWORD: apppassword
-    ports:
-      - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
 
